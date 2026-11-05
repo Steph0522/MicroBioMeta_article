@@ -5,8 +5,10 @@ source("1.load_data.R")
 barplot_metabarcoding <- abundance_bar_plot(
   table = table_fung,
   metadata = metadata_fungi,
+  taxa_order = "descending",
   taxonomy_db = "silva",
   level = "phylum", 
+  palette = "safe",
   x_col = "Source",
  # facet_by = "Treatment",
   label = "Phylum", 
@@ -18,6 +20,8 @@ barplot_metagenomic <- abundance_bar_plot(
   table = table_meta,
   metadata = metadata_meta,
   taxonomy_db = "Kraken2",
+  taxa_order = "descending",
+  palette = "safe",
   level = "phylum",
   x_col = "Polygon",
   x_axis_title = "Polygons",
@@ -30,15 +34,18 @@ both <- cowplot::plot_grid(barplot_metabarcoding, barplot_metagenomic, labels = 
 #ggsave("plots/barplots.png", width = 10, height = 6, units = "in", dpi = 300)
 
 
-#heatmaps
+#heatmaps (genus level)
+genus_fung <- collapse_table(table_fung, level = "genus")$collapsed_table
+genus_meta <- collapse_table(table_meta, level = "genus")$collapsed_table
+
 metadata_fungi1 <- metadata_fungi[
   order(metadata_fungi$Type_of_soil),
 ]
 
 sample_order <- metadata_fungi1$SAMPLEID
 
-table_fung1 <- table_fung[, c(
-  sample_order[sample_order %in% colnames(table_fung)],
+table_fung1 <- genus_fung[, c(
+  sample_order[sample_order %in% colnames(genus_fung)],
   "taxonomy"
 )]
 
@@ -63,8 +70,8 @@ metadata_meta1 <- metadata_meta[
 sample_order <- metadata_meta1$SAMPLEID
 
 # Ordenar table_meta por Polygon y dejar taxonomy al final
-table_meta1 <- table_meta[, c(
-  sample_order[sample_order %in% colnames(table_meta)],
+table_meta1 <- genus_meta[, c(
+  sample_order[sample_order %in% colnames(genus_meta)],
   "taxonomy"
 )]
 heat_metagenomic <- abundance_heatmap_plot(
