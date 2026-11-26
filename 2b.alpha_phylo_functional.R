@@ -1,6 +1,6 @@
 source("1.load_data.R")
 
-# Phylogenetic and functional Hill numbers (alpha) for the fungal metabarcoding dataset.
+# Phylogenetic and functional Hill numbers (alpha) for the microeukaryotic (18S rRNA) metabarcoding dataset.
 # Same call as the taxonomic panels A-I of the alpha figure (2.alpha.R); only `diversity` and its input change.
 # Tree: QIIME2 align-to-tree-mafft-fasttree. Traits: EC numbers predicted per ASV with PICRUSt2 (predictions, not measurements).
 # Both ship with the package (inst/extdata), as in the hill_diversity vignette.

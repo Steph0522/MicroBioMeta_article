@@ -108,7 +108,7 @@ block_title <- function(txt) {
 }
 
 top_alpha <- cowplot::plot_grid(
-  cowplot::plot_grid(block_title("Fungal metabarcoding"), a1_fig, ncol = 1,
+  cowplot::plot_grid(block_title("Microeukaryotic metabarcoding"), a1_fig, ncol = 1,
                      rel_heights = c(0.05, 1)),
   cowplot::plot_grid(block_title("Shotgun metagenomics"), a2_fig, ncol = 1,
                      rel_heights = c(0.05, 1)),
@@ -127,7 +127,7 @@ acm1_supp <- alpha_hill_corr_plot(table = table_fung, title = NULL)
 acm2_supp <- alpha_hill_corr_plot(table = table_meta, title = NULL,
                                   panel_labels = c("D", "E", "F"))
 alpha_depth_supp <- cowplot::plot_grid(
-  block_title("Fungal metabarcoding"), acm1_supp,
+  block_title("Microeukaryotic metabarcoding"), acm1_supp,
   block_title("Shotgun metagenomics"), acm2_supp,
   ncol = 1, rel_heights = c(0.07, 1, 0.07, 1))
 
