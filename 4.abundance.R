@@ -114,11 +114,11 @@ sankey_metagenomic
 library(htmlwidgets)
 library(webshot2)
 
-webshot("plots/sankey1.html", vwidth = 800, vheight = 600, file = "plots/sankey1.png")
+webshot("plots/sankey1.html", vwidth = 800, vheight = 600, zoom = 4, file = "plots/sankey1.png")
 img1 <- png::readPNG("plots/sankey1.png")
 g1 <- grid::rasterGrob(img1)
 
-webshot("plots/sankey2.html", vwidth = 800, vheight = 600, file = "plots/sankey2.png")
+webshot("plots/sankey2.html", vwidth = 800, vheight = 600, zoom = 4, file = "plots/sankey2.png")
 img2 <- png::readPNG("plots/sankey2.png")
 g2 <- grid::rasterGrob(img2)
 
@@ -134,4 +134,4 @@ abundance_fig <- cowplot::plot_grid(
   cowplot::plot_grid(g1, g2, labels = c("C", "D"), label_size = 18),
   ncol = 1, rel_heights = c(6, 5.3))
 ggsave("plots/abundance_fig.png", abundance_fig, width = 14, height = 11.3,
-       units = "in", dpi = 300, bg = "white")
+       units = "in", dpi = 600, bg = "white")

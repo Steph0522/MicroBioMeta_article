@@ -111,7 +111,7 @@ dibujar <- function(x) {
 
 dibujar_guardar <- function(x, nombre) {
   archivo <- file.path(dir_figuras, paste0(nombre, ".png"))
-  png(filename = archivo, width = 1600, height = 1200, res = 200)
+  png(filename = archivo, width = 4800, height = 3600, res = 600)  # 8x6 in a 600 dpi (OUP: 600-900 dpi para figuras con texto)
   pintar(x)
   dev.off()
   message("Guardado: ", normalizePath(archivo))
@@ -561,7 +561,7 @@ componer <- function(filas, nombre, ancho = 15) {
   alto <- ancho / (w_etiqueta + length(COLUMNAS)) * (h_titulo + 0.75 * length(filas))
   for (ext in c("pdf", "png")) {
     archivo <- file.path(dir_figuras, paste0(nombre, ".", ext))
-    ggsave(archivo, fig, width = ancho, height = alto, dpi = 300, bg = "white")
+    ggsave(archivo, fig, width = ancho, height = alto, dpi = 600, bg = "white")
     message("Guardado: ", normalizePath(archivo))
   }
   invisible(fig)
