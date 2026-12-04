@@ -65,3 +65,5 @@ If you use MicroBioMeta, please cite the package and the article.
 - **Stephanie Hereira-Pacheco** ([ORCID](https://orcid.org/0000-0003-1433-8187)), maintainer shereirap@gmail.com
 - **Nina Montoya-Ciriaco** ([ORCID](https://orcid.org/0009-0000-3555-0692))
 - **Karla Zarco-González** ([ORCID](https://orcid.org/0009-0003-3407-9036))
+- **Laura Afanador Barajas** ([ORCID](https://orcid.org/0000-0002-8133-7048))
+
