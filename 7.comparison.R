@@ -370,7 +370,8 @@ permanova_mbm <- function(dib = dibujar) {
                        formula_str = "Treatment*Type_of_soil",
                        distance = "compositional",
                        test = "permanova",
-                       permutations = 999)
+                       permutations = 999,
+                       output = "plot")
   dib(p)
   invisible(p)
 }

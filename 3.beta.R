@@ -18,7 +18,8 @@ betaperm_fungi <- beta_test_table(table = table_fung,
                 distance = "compositional",
                 mc_samples = 128,
                 test = "permanova",
-                permutations = 999)
+                permutations = 999,
+                output = "plot")
 
 
 
@@ -33,7 +34,8 @@ beta_perm_meta <- beta_test_table(table = table_meta,
                 formula_str = "Polygon",
                 distance = "jaccard",
                 test = "permanova",
-                permutations = 999)
+                permutations = 999,
+                output = "plot")
 
 
 
